@@ -14,7 +14,7 @@
         background-color: lightblue;
         font-family: Arial, sans-serif;
         text-align: center;
-        font-size: 50px;
+        font-size: 20px;
       }
       a {
         display: block;
@@ -24,10 +24,23 @@
       }
       a:hover {
         color: darkred;
+        img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  img {
+    width: 400px;
+  }
+}
       }
   .bounce-text {
     display: inline-block;
-    font-size: 40px;
+    font-size: 20px;
     font-weight: bold;
     color: #7c3aed;
     animation: bounce 1.5s infinite;
@@ -40,6 +53,7 @@
     50% {
       transform: translateY(-20px);
     }
+    
   }
 </style>
 </head>
@@ -99,6 +113,22 @@
       } else {
         button.innerHTML = "🌙 Dark Mode";
       }
+      function resizeImages() {
+  const images = document.querySelectorAll("img");
+  const isMobile = window.innerWidth < 768;
+
+  images.forEach(function (img) {
+    img.style.height = "auto";
+    img.style.maxWidth = "100%";
+    img.style.width = isMobile ? "90%" : "400px";
+    img.style.display = "block";
+    img.style.margin = "10px auto";
+    img.style.borderRadius = "8px";
+  });
+}
+
+window.addEventListener("load", resizeImages);
+window.addEventListener("resize", resizeImages);
     }
   </script>
 
